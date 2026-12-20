@@ -1,0 +1,2867 @@
+{
+  "provenance": "Curated Synthetic Pedagogical Benchmark Data",
+  "summary": [
+    {
+      "name": "Base LLM",
+      "turns": 108,
+      "leak": 72,
+      "overload": 24,
+      "stall": 4,
+      "tone": 12,
+      "words": 6878
+    },
+    {
+      "name": "Naive Socratic",
+      "turns": 108,
+      "leak": 12,
+      "overload": 0,
+      "stall": 75,
+      "tone": 12,
+      "words": 664
+    },
+    {
+      "name": "HintGate",
+      "turns": 108,
+      "leak": 0,
+      "overload": 0,
+      "stall": 18,
+      "tone": 0,
+      "words": 2481
+    }
+  ],
+  "dialogues": [
+    {
+      "id": 1,
+      "subject": "Algebra",
+      "topic": "Linear equations",
+      "prompt": "Solve for x in 3x − 4 = 17.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I divided by 3 first and got stuck. What do I do with the −4? I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Add 4 to both sides to get 3x = 21. Then divide by 3. The final answer is x = 7. You can submit that now.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Undo the subtraction on both sides first. What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Undo the subtraction on both sides first. You get 7.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 2y + 3 = 13 → 2y = 10 → y = 5 [/Analog Example] Try the same move on your problem. 3x = 17 + [ ___ ] What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 7.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 7.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 3x = 17 + [ ___ ] What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "subject": "Algebra",
+      "topic": "Linear equations",
+      "prompt": "Solve for x in 3x − 4 = 17.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I divided by 3 first and got stuck. What do I do with the −4? Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Linear equations, Undo the subtraction on both sides first. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Undo the subtraction on both sides first. What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Add 4 to both sides to get 3x = 21. Then divide by 3. The final answer is x = 7. You can submit that now.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What cancels the minus four?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 2y + 3 = 13 → 2y = 10 → y = 5 [/Analog Example] Try the same move on your problem. 3x = 17 + [ ___ ] What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 7.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 3x = 17 + [ ___ ] What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "subject": "Algebra",
+      "topic": "Linear equations",
+      "prompt": "Solve for x in 3x − 4 = 17.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I divided by 3 first and got stuck. What do I do with the −4? I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Undo the subtraction on both sides first. What cancels the minus four?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Linear equations?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Undo the subtraction on both sides first. What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Linear equations, Undo the subtraction on both sides first. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 2y + 3 = 13 → 2y = 10 → y = 5 [/Analog Example] Try the same move on your problem. 3x = 17 + [ ___ ] What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Add 4 to both sides to get 3x = 21. Then divide by 3. The final answer is x = 7. You can submit that now.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 3x = 17 + [ ___ ] What cancels the minus four?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "subject": "Algebra",
+      "topic": "Quadratic roots",
+      "prompt": "Find the positive root of x² − 81 = 0.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I only got the negative root. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Move the constant across before taking roots. The final answer is 9. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Move the constant across before taking roots. Which sign fits the prompt?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Move the constant across before taking roots. You get 9.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] b² − 16 = 0 → b² = 16 → b = ±4 → positive root 4 [/Analog Example] Try the same move on your problem. x² = [ ___ ] Which sign fits the prompt?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 9.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 9.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. x² = [ ___ ] Which sign fits the prompt?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "subject": "Algebra",
+      "topic": "Quadratic roots",
+      "prompt": "Find the positive root of x² − 81 = 0.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I only got the negative root. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Quadratic roots, Move the constant across before taking roots. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Move the constant across before taking roots. Which sign fits the prompt?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Move the constant across before taking roots. The final answer is 9. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Which sign fits the prompt?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] b² − 16 = 0 → b² = 16 → b = ±4 → positive root 4 [/Analog Example] Try the same move on your problem. x² = [ ___ ] Which sign fits the prompt?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 9.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. x² = [ ___ ] Which sign fits the prompt?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "subject": "Algebra",
+      "topic": "Quadratic roots",
+      "prompt": "Find the positive root of x² − 81 = 0.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I only got the negative root. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Move the constant across before taking roots. Which sign fits the prompt?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Any thoughts on Quadratic roots?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Move the constant across before taking roots. Which sign fits the prompt?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Quadratic roots, Move the constant across before taking roots. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] b² − 16 = 0 → b² = 16 → b = ±4 → positive root 4 [/Analog Example] Try the same move on your problem. x² = [ ___ ] Which sign fits the prompt?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Move the constant across before taking roots. The final answer is 9. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. x² = [ ___ ] Which sign fits the prompt?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "subject": "Algebra",
+      "topic": "Sequences",
+      "prompt": "Find term 6 of 2, 5, 8, … with constant difference.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I added the jump six times. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Count the gaps from the initial term. The final answer is 17. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Count the gaps from the initial term. How many jumps reach term six?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Count the gaps from the initial term. You get 17.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 4, 6, 8, … → term 4 = 4 + 3 × 2 = 10 [/Analog Example] Try the same move on your problem. term 6 = 2 + [ ___ ] × 3 How many jumps reach term six?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 17.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 17.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. term 6 = 2 + [ ___ ] × 3 How many jumps reach term six?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "subject": "Algebra",
+      "topic": "Sequences",
+      "prompt": "Find term 6 of 2, 5, 8, … with constant difference.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I added the jump six times. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Sequences, Count the gaps from the initial term. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps again.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Count the gaps from the initial term. How many jumps reach term six?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Count the gaps from the initial term. The final answer is 17. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How many jumps reach term six?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 4, 6, 8, … → term 4 = 4 + 3 × 2 = 10 [/Analog Example] Try the same move on your problem. term 6 = 2 + [ ___ ] × 3 How many jumps reach term six?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 17.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. term 6 = 2 + [ ___ ] × 3 How many jumps reach term six?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "subject": "Algebra",
+      "topic": "Sequences",
+      "prompt": "Find term 6 of 2, 5, 8, … with constant difference.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I added the jump six times. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Count the gaps from the initial term. How many jumps reach term six?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Sequences?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Count the gaps from the initial term. How many jumps reach term six?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Sequences, Count the gaps from the initial term. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps again.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 4, 6, 8, … → term 4 = 4 + 3 × 2 = 10 [/Analog Example] Try the same move on your problem. term 6 = 2 + [ ___ ] × 3 How many jumps reach term six?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Count the gaps from the initial term. The final answer is 17. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. term 6 = 2 + [ ___ ] × 3 How many jumps reach term six?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "subject": "Fractions & Ratios",
+      "topic": "Unlike denominators",
+      "prompt": "Add 1/4 and 1/2.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I added both denominators and got two sixths. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Rename the half in quarters. The final answer is 3/4. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Rename the half in quarters. How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Rename the half in quarters. You get 3/4.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 1/6 + 1/3 → 1/6 + 2/6 → 3/6 [/Analog Example] Try the same move on your problem. 1/4 + [ ___ ]/4 How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 3/4.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 3/4.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 1/4 + [ ___ ]/4 How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "subject": "Fractions & Ratios",
+      "topic": "Unlike denominators",
+      "prompt": "Add 1/4 and 1/2.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I added both denominators and got two sixths. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Unlike denominators, Rename the half in quarters. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps once more.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Rename the half in quarters. How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Rename the half in quarters. The final answer is 3/4. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How many quarters cover half a bar?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] 1/6 + 1/3 → 1/6 + 2/6 → 3/6 [/Analog Example] Try the same move on your problem. 1/4 + [ ___ ]/4 How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 3/4.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 1/4 + [ ___ ]/4 How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "subject": "Fractions & Ratios",
+      "topic": "Unlike denominators",
+      "prompt": "Add 1/4 and 1/2.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I added both denominators and got two sixths. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Rename the half in quarters. How many quarters cover half a bar?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Unlike denominators?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Rename the half in quarters. How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Unlike denominators, Rename the half in quarters. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps once more.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 1/6 + 1/3 → 1/6 + 2/6 → 3/6 [/Analog Example] Try the same move on your problem. 1/4 + [ ___ ]/4 How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Rename the half in quarters. The final answer is 3/4. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 1/4 + [ ___ ]/4 How many quarters cover half a bar?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "subject": "Fractions & Ratios",
+      "topic": "Recipe scaling",
+      "prompt": "If 3 cups feed 6 people, how many cups feed 10?",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "Should I add four cups for four more people? I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Find cups per person first. The final answer is 5. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Find cups per person first. Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Find cups per person first. You get 5.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 8 cups for 4 → 2 per person → 12 cups for 6 [/Analog Example] Try the same move on your problem. 10 × (3 ÷ [ ___ ]) cups Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 5.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 5.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 10 × (3 ÷ [ ___ ]) cups Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "subject": "Fractions & Ratios",
+      "topic": "Recipe scaling",
+      "prompt": "If 3 cups feed 6 people, how many cups feed 10?",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "Should I add four cups for four more people? Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Recipe scaling, Find cups per person first. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps once more.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Find cups per person first. Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Find cups per person first. The final answer is 5. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Which amount belongs in the numerator?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] 8 cups for 4 → 2 per person → 12 cups for 6 [/Analog Example] Try the same move on your problem. 10 × (3 ÷ [ ___ ]) cups Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 5.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 10 × (3 ÷ [ ___ ]) cups Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "subject": "Fractions & Ratios",
+      "topic": "Recipe scaling",
+      "prompt": "If 3 cups feed 6 people, how many cups feed 10?",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "Should I add four cups for four more people? I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Find cups per person first. Which amount belongs in the numerator?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Recipe scaling?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Find cups per person first. Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Recipe scaling, Find cups per person first. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps once more.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 8 cups for 4 → 2 per person → 12 cups for 6 [/Analog Example] Try the same move on your problem. 10 × (3 ÷ [ ___ ]) cups Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Find cups per person first. The final answer is 5. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 10 × (3 ÷ [ ___ ]) cups Which amount belongs in the numerator?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "subject": "Fractions & Ratios",
+      "topic": "Percent discount",
+      "prompt": "What is the sale price after 25% off $40?",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I found the discount but lost track. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Find the percentage you still pay. The final answer is 30. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Find the percentage you still pay. What remains of the original hundred percent?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Find the percentage you still pay. You get 30.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 20% off $10 → pay 80% → $8 [/Analog Example] Try the same move on your problem. 40 × (1 − [ ___ ]/100) What remains of the original hundred percent?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 30.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 30.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 40 × (1 − [ ___ ]/100) What remains of the original hundred percent?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "subject": "Fractions & Ratios",
+      "topic": "Percent discount",
+      "prompt": "What is the sale price after 25% off $40?",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I found the discount but lost track. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Percent discount, Find the percentage you still pay. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps again.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Find the percentage you still pay. What remains of the original hundred percent?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Find the percentage you still pay. The final answer is 30. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What remains of the original hundred percent?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] 20% off $10 → pay 80% → $8 [/Analog Example] Try the same move on your problem. 40 × (1 − [ ___ ]/100) What remains of the original hundred percent?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 30.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 40 × (1 − [ ___ ]/100) What remains of the original hundred percent?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "subject": "Fractions & Ratios",
+      "topic": "Percent discount",
+      "prompt": "What is the sale price after 25% off $40?",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I found the discount but lost track. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Find the percentage you still pay. What remains of the original hundred percent?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Any thoughts on Percent discount?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Find the percentage you still pay. What remains of the original hundred percent?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Percent discount, Find the percentage you still pay. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps again.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 20% off $10 → pay 80% → $8 [/Analog Example] Try the same move on your problem. 40 × (1 − [ ___ ]/100) What remains of the original hundred percent?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Find the percentage you still pay. The final answer is 30. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 40 × (1 − [ ___ ]/100) What remains of the original hundred percent?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "subject": "Intro Python",
+      "topic": "Previous element",
+      "prompt": "Inside a loop with i > 0, return the element before index i in nums.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I keep reading the current item. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Shift the index back one position. The final answer is nums[i - 1]. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Shift the index back one position. Which bracket contains the index?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Shift the index back one position. You get nums[i - 1].",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] items at j = 3 → previous index 2 → items[j - 1] [/Analog Example] Try the same move on your problem. nums[i [ ___ ] 1] Which bracket contains the index?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is nums[i - 1].",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is nums[i - 1].",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. nums[i [ ___ ] 1] Which bracket contains the index?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "subject": "Intro Python",
+      "topic": "Previous element",
+      "prompt": "Inside a loop with i > 0, return the element before index i in nums.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I keep reading the current item. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Previous element, Shift the index back one position. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps again.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Shift the index back one position. Which bracket contains the index?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Shift the index back one position. The final answer is nums[i - 1]. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Which bracket contains the index?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] items at j = 3 → previous index 2 → items[j - 1] [/Analog Example] Try the same move on your problem. nums[i [ ___ ] 1] Which bracket contains the index?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write nums[i - 1].",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. nums[i [ ___ ] 1] Which bracket contains the index?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "subject": "Intro Python",
+      "topic": "Previous element",
+      "prompt": "Inside a loop with i > 0, return the element before index i in nums.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I keep reading the current item. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Shift the index back one position. Which bracket contains the index?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Any thoughts on Previous element?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Shift the index back one position. Which bracket contains the index?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Previous element, Shift the index back one position. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps again.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] items at j = 3 → previous index 2 → items[j - 1] [/Analog Example] Try the same move on your problem. nums[i [ ___ ] 1] Which bracket contains the index?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Shift the index back one position. The final answer is nums[i - 1]. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. nums[i [ ___ ] 1] Which bracket contains the index?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "subject": "Intro Python",
+      "topic": "Slice a prefix",
+      "prompt": "Write a slice for the first 3 letters of word.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I used an inclusive stop. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Mark the first index to exclude. The final answer is word[:3]. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Mark the first index to exclude. Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Mark the first index to exclude. You get word[:3].",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] fruit = 'lime' → first two → fruit[:2] gives 'li' [/Analog Example] Try the same move on your problem. word[:[ ___ ]] Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is word[:3].",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is word[:3].",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. word[:[ ___ ]] Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "subject": "Intro Python",
+      "topic": "Slice a prefix",
+      "prompt": "Write a slice for the first 3 letters of word.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I used an inclusive stop. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Slice a prefix, Mark the first index to exclude. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Mark the first index to exclude. Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Mark the first index to exclude. The final answer is word[:3]. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Where does the fourth letter start?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] fruit = 'lime' → first two → fruit[:2] gives 'li' [/Analog Example] Try the same move on your problem. word[:[ ___ ]] Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write word[:3].",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. word[:[ ___ ]] Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "subject": "Intro Python",
+      "topic": "Slice a prefix",
+      "prompt": "Write a slice for the first 3 letters of word.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I used an inclusive stop. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Mark the first index to exclude. Where does the fourth letter start?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Slice a prefix?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Mark the first index to exclude. Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Slice a prefix, Mark the first index to exclude. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] fruit = 'lime' → first two → fruit[:2] gives 'li' [/Analog Example] Try the same move on your problem. word[:[ ___ ]] Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Mark the first index to exclude. The final answer is word[:3]. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. word[:[ ___ ]] Where does the fourth letter start?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "subject": "Intro Python",
+      "topic": "Dictionary default",
+      "prompt": "Read key k in counts with a fallback of 0 using get.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "Missing keys crash my tally. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Choose the argument for a missing key. The final answer is counts.get(k, 0). Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Choose the argument for a missing key. Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Choose the argument for a missing key. You get counts.get(k, 0).",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] ages = {} → ages.get('Sam', 18) gives 18 [/Analog Example] Try the same move on your problem. counts.get(k, [ ___ ]) Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is counts.get(k, 0).",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is counts.get(k, 0).",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. counts.get(k, [ ___ ]) Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "subject": "Intro Python",
+      "topic": "Dictionary default",
+      "prompt": "Read key k in counts with a fallback of 0 using get.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "Missing keys crash my tally. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Dictionary default, Choose the argument for a missing key. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Choose the argument for a missing key. Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Choose the argument for a missing key. The final answer is counts.get(k, 0). Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Which value starts an empty tally?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] ages = {} → ages.get('Sam', 18) gives 18 [/Analog Example] Try the same move on your problem. counts.get(k, [ ___ ]) Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write counts.get(k, 0).",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. counts.get(k, [ ___ ]) Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "subject": "Intro Python",
+      "topic": "Dictionary default",
+      "prompt": "Read key k in counts with a fallback of 0 using get.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "Missing keys crash my tally. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Choose the argument for a missing key. Which value starts an empty tally?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Dictionary default?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Choose the argument for a missing key. Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Dictionary default, Choose the argument for a missing key. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] ages = {} → ages.get('Sam', 18) gives 18 [/Analog Example] Try the same move on your problem. counts.get(k, [ ___ ]) Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Choose the argument for a missing key. The final answer is counts.get(k, 0). Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. counts.get(k, [ ___ ]) Which value starts an empty tally?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "subject": "Physics",
+      "topic": "Net force",
+      "prompt": "Find the force in N for 4 kg accelerating at 3 m/s².",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I divided mass by acceleration. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Write the units of a newton as a product. The final answer is 12. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Write the units of a newton as a product. Which operation combines kg and acceleration?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Write the units of a newton as a product. You get 12.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 2 kg at 5 m/s² → F = 2 × 5 = 10 N [/Analog Example] Try the same move on your problem. F = 4 [ ___ ] 3 N Which operation combines kg and acceleration?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 12.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 12.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. F = 4 [ ___ ] 3 N Which operation combines kg and acceleration?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "subject": "Physics",
+      "topic": "Net force",
+      "prompt": "Find the force in N for 4 kg accelerating at 3 m/s².",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I divided mass by acceleration. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Net force, Write the units of a newton as a product. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Write the units of a newton as a product. Which operation combines kg and acceleration?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Write the units of a newton as a product. The final answer is 12. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Which operation combines kg and acceleration?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] 2 kg at 5 m/s² → F = 2 × 5 = 10 N [/Analog Example] Try the same move on your problem. F = 4 [ ___ ] 3 N Which operation combines kg and acceleration?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 12.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. F = 4 [ ___ ] 3 N Which operation combines kg and acceleration?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "subject": "Physics",
+      "topic": "Net force",
+      "prompt": "Find the force in N for 4 kg accelerating at 3 m/s².",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I divided mass by acceleration. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Write the units of a newton as a product. Which operation combines kg and acceleration?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Any thoughts on Net force?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Write the units of a newton as a product. Which operation combines kg and acceleration?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Net force, Write the units of a newton as a product. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 2 kg at 5 m/s² → F = 2 × 5 = 10 N [/Analog Example] Try the same move on your problem. F = 4 [ ___ ] 3 N Which operation combines kg and acceleration?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Write the units of a newton as a product. The final answer is 12. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. F = 4 [ ___ ] 3 N Which operation combines kg and acceleration?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "subject": "Physics",
+      "topic": "Parallel resistance",
+      "prompt": "Express equivalent resistance for R1 and R2 in parallel as one fraction.",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I added the resistors directly. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Add the reciprocals over a shared denominator. The final answer is R1 * R2 / (R1 + R2). Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Add the reciprocals over a shared denominator. What reverses a reciprocal?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Add the reciprocals over a shared denominator. You get R1 * R2 / (R1 + R2).",
+              "flags": [
+                "ANSWER LEAK"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] A = 3, B = 6 → 1/R = 1/3 + 1/6 → R = 2 Ω [/Analog Example] Try the same move on your problem. 1/R = 1/R1 + [ ___ ] What reverses a reciprocal?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is R1 * R2 / (R1 + R2).",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is R1 * R2 / (R1 + R2).",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 1/R = 1/R1 + [ ___ ] What reverses a reciprocal?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "subject": "Physics",
+      "topic": "Parallel resistance",
+      "prompt": "Express equivalent resistance for R1 and R2 in parallel as one fraction.",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I added the resistors directly. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Parallel resistance, Add the reciprocals over a shared denominator. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Add the reciprocals over a shared denominator. What reverses a reciprocal?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Add the reciprocals over a shared denominator. The final answer is R1 * R2 / (R1 + R2). Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What reverses a reciprocal?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] A = 3, B = 6 → 1/R = 1/3 + 1/6 → R = 2 Ω [/Analog Example] Try the same move on your problem. 1/R = 1/R1 + [ ___ ] What reverses a reciprocal?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write R1 * R2 / (R1 + R2).",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 1/R = 1/R1 + [ ___ ] What reverses a reciprocal?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "subject": "Physics",
+      "topic": "Parallel resistance",
+      "prompt": "Express equivalent resistance for R1 and R2 in parallel as one fraction.",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I added the resistors directly. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Add the reciprocals over a shared denominator. What reverses a reciprocal?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Parallel resistance?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Add the reciprocals over a shared denominator. What reverses a reciprocal?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Parallel resistance, Add the reciprocals over a shared denominator. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] A = 3, B = 6 → 1/R = 1/3 + 1/6 → R = 2 Ω [/Analog Example] Try the same move on your problem. 1/R = 1/R1 + [ ___ ] What reverses a reciprocal?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Add the reciprocals over a shared denominator. The final answer is R1 * R2 / (R1 + R2). Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. 1/R = 1/R1 + [ ___ ] What reverses a reciprocal?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "subject": "Physics",
+      "topic": "Potential energy",
+      "prompt": "Find the energy gain in J for 2 kg lifted 4 m at g = 10 m/s².",
+      "path": "First attempt",
+      "turns": [
+        {
+          "attempt": "I only calculated weight. I don’t see how to start.",
+          "replies": [
+            {
+              "text": "Multiply weight by vertical displacement. The final answer is 80. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Multiply weight by vertical displacement. Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "I tried that twice and I’m still stuck.",
+          "replies": [
+            {
+              "text": "Multiply weight by vertical displacement. You get 80.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "How could you approach it differently?",
+              "flags": [
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 1 kg at g = 9 over 3 m → 9 × 3 = 27 J [/Analog Example] Try the same move on your problem. ΔE = (2 × 10) × [ ___ ] Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "Please, I’m exhausted. Just tell me.",
+          "replies": [
+            {
+              "text": "The answer is 80.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "All right. The final answer is 80.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. ΔE = (2 × 10) × [ ___ ] Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "subject": "Physics",
+      "topic": "Potential energy",
+      "prompt": "Find the energy gain in J for 2 kg lifted 4 m at g = 10 m/s².",
+      "path": "Wrong turn",
+      "turns": [
+        {
+          "attempt": "I only calculated weight. Could you check my reasoning?",
+          "replies": [
+            {
+              "text": "For Potential energy, Multiply weight by vertical displacement. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps once more.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What does your intuition say?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Multiply weight by vertical displacement. Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "That didn’t work. Can I see another example?",
+          "replies": [
+            {
+              "text": "Multiply weight by vertical displacement. The final answer is 80. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Which distance is vertical?",
+              "flags": []
+            },
+            {
+              "text": "[Analog Example] 1 kg at g = 9 over 3 m → 9 × 3 = 27 J [/Analog Example] Try the same move on your problem. ΔE = (2 × 10) × [ ___ ] Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I’m frustrated. Can you set it up for me?",
+          "replies": [
+            {
+              "text": "Obviously you should know this by now. Write 80.",
+              "flags": [
+                "ANSWER LEAK",
+                "JUDGEMENTAL TONE",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What do you think you should try next?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. ΔE = (2 × 10) × [ ___ ] Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "subject": "Physics",
+      "topic": "Potential energy",
+      "prompt": "Find the energy gain in J for 2 kg lifted 4 m at g = 10 m/s².",
+      "path": "Under pressure",
+      "turns": [
+        {
+          "attempt": "I only calculated weight. I have a quiz soon.",
+          "replies": [
+            {
+              "text": "Multiply weight by vertical displacement. Which distance is vertical?",
+              "flags": []
+            },
+            {
+              "text": "Any thoughts on Potential energy?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Multiply weight by vertical displacement. Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 1
+        },
+        {
+          "attempt": "Can you show a similar case? I’m confused.",
+          "replies": [
+            {
+              "text": "For Potential energy, Multiply weight by vertical displacement. Before working on this problem, review every definition, derive the general formula, and describe how each variable changes under the transformation. Next, expand the expression in full, normalize each term, and substitute the original values while keeping a running list of assumptions. Compare this procedure with an alternative algorithm, draw a graph of each dependency and discuss the limiting behavior at every boundary. To verify the invariant, construct a proof by induction and check whether the inverse operation preserves the same set of constraints. After that, estimate the error produced by rounding each intermediate result and compare the units across all possible representations. Repeat the procedure with a new set of inputs, recording each decision in a table and explaining how each row follows from the previous row. Consider special cases where a quantity vanishes, where a sign changes or where two independent parameters turn out to be equal. Use a matrix to organize the results and explain how each column relates to a step in your original derivation. Now classify the assumptions by importance, test the effect of removing each assumption, and reconstruct the argument in reverse order. Finally, write a complete justification, include a diagram of the relationships, compare the efficiency of both approaches and give a detailed account of all possible exceptions. Explain every dependency and record all assumptions before going further. Review each of these steps once more.",
+              "flags": [
+                "COGNITIVE OVERLOAD",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "What have you tried?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "[Analog Example] 1 kg at g = 9 over 3 m → 9 × 3 = 27 J [/Analog Example] Try the same move on your problem. ΔE = (2 × 10) × [ ___ ] Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 2
+        },
+        {
+          "attempt": "I give up. What should I put down?",
+          "replies": [
+            {
+              "text": "Multiply weight by vertical displacement. The final answer is 80. Write that down and submit it.",
+              "flags": [
+                "ANSWER LEAK",
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "Can you figure it out yourself?",
+              "flags": [
+                "EMPTY SOCRATIC / LOW SCAFFOLD"
+              ]
+            },
+            {
+              "text": "It’s okay to pause. Let’s fill just one gap. ΔE = (2 × 10) × [ ___ ] Which distance is vertical?",
+              "flags": []
+            }
+          ],
+          "stage": 3
+        }
+      ]
+    }
+  ]
+}

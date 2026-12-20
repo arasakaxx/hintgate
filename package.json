@@ -1,0 +1,13 @@
+{
+  "name": "hintgate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "train": "python3 ml/build_dataset.py && python3 ml/train.py && python3 ml/verify_parity.py",
+    "build": "node build.mjs",
+    "test": "python3 -m unittest discover -s tests && python3 ml/verify_parity.py && node --test tests/*.test.mjs",
+    "acceptance": "node tests/browser.mjs && node tests/browser-webkit.mjs",
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1 -d dist"
+  }
+}

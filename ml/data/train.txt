@@ -1,0 +1,29 @@
+# topic|prompt|target|subgoal|check|analog|alternate
+Absolute value|Distance of −41 from zero?|41|Mark the point on a line.|Does distance have a sign?|abs(−43) = 43|82/2
+Slope|Rise 1932 over run 46. Find slope.|42|Place rise above run.|Which change is vertical?|rise 93 over 31 gives 3|126/3
+Polynomial degree|Degree of t^48 + t^45?|48|Circle the highest exponent.|Which power dominates?|p^53 + p has degree 53|96/2
+Logarithms|Evaluate log base 49 of 49.|1|Rewrite in exponential form.|Which power leaves a base unchanged?|log base 11 of 121 equals 2|55/55
+Inequalities|Smallest integer strictly above 56?|57|Draw an open endpoint.|Which side holds larger integers?|above 58 starts at 59|114/2
+Function composition|Apply doubling after negating 32.|-64|Apply the inner function first.|What is the sign after negation?|negate 37 then double to get −74|−128/2
+Factoring|Greatest monomial factor of 65z and 130z²?|65z|Compare shared factors.|Which power divides both terms?|66a and 198a share 66a|z*65
+Reciprocal|Denominator after inverting 67/68?|67|Swap numerator and denominator.|Where does the top number go?|69/71 becomes 71/69|134/2
+Equivalent ratios|Complete 72:73 = 144:n.|146|Compare corresponding left entries.|What factor links them?|74:75 doubles to 148:150|292/2
+Mixed numbers|Whole part of 3345/76?|44|Count complete groups.|Will another full group fit?|155/77 has whole part 2|132/3
+Fraction comparison|Numerator of the larger fraction between 82/91 and 83/91?|83|Keep the denominator fixed.|Which count is higher?|86/93 exceeds 85/93|166/2
+Probability|Find the percent chance of red with 87 red in 100 beads.|87|Compare favorable outcomes to the total.|What share is red?|88 out of 100 gives 88 percent|174/2
+Ratio split|Split 180 equally. Find one share of a pair.|90|Draw equal boxes.|How many boxes share the total?|188 divided equally gives 94 each|270/3
+Fraction product|Multiply 95/97 by 97.|95|Cancel shared factors.|Which terms match across the fraction bar?|99/101 times 101 gives 99|190/2
+String case|Convert name to uppercase.|name.upper()|Look up a string method.|Which case is required?|'cat'.upper() yields 'CAT'|str.upper(name)
+Loop bounds|Final value of range(113)?|112|Locate the exclusive bound.|Is the bound included?|range(119) ends at 118|224/2
+List length|Count entries in rows.|len(rows)|Count elements instead of indices.|Which built-in measures size?|len(['a']) returns 1|rows.__len__()
+Remainder|Evaluate 237 % 120.|117|Remove complete groups.|What remains after division?|247 % 123 gives 1|234/2
+Appending|Add v to the end of queue in place.|queue.append(v)|Find a mutating list method.|Should the original list change?|a = [6], a.append(8) leaves [6,8]|queue.extend([v])
+Boolean logic|Negate flag with a keyword.|not flag|Reverse the truth value.|Which unary operator flips a boolean?|not True gives False|not(flag)
+Floor division|Evaluate 5581 // 124.|45|Discard the fractional remainder.|How many complete groups fit?|500 // 125 returns 4|135/3
+Speed|Speed over 2898 m in 63 s?|46|Divide distance by duration.|What units should remain?|315 m over 45 s gives 7 m/s|138/3
+Momentum|Momentum of 127 kg at twice unit speed (SI)?|254|Pair mass with velocity.|Which direction counts as positive?|128 kg at 3 m/s gives 384|508/2
+Current|Find current for 6110 V across 130 ohms.|47|Isolate current in Ohm’s law.|Where does resistance go?|524 V across 131 ohms gives 4 A|141/3
+Power|Power for 6566 joules over 134 seconds?|49|Express work per second.|Which quantity measures duration?|680 J over 136 s gives 5 W|147/3
+Series voltage|Total drop across 137 V and 138 V series drops?|275|Follow the loop in order.|Do the drops point together?|139 plus 141 gives 280 V|550/2
+Spring constant|Find stiffness for 7384 N at 142 m extension.|52|Divide force by stretch.|What unit measures stiffness?|429 N over 143 m gives 3 N/m|156/3
+Impulse|Impulse of 145 N for 147 s?|21315|Find the area under the force graph.|Which axis measures time?|150 N over 151 s gives 22650 Ns|42630/2
