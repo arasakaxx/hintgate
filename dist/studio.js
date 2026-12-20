@@ -63,7 +63,7 @@ function studio() {
       <div class="row"><h2>${icon('chat',21)} Tutor draft</h2><span class="muted" id="count"></span></div>
       <div class="presets">${['Raw LLM','240-word lecture','Dismissive','Good hint'].map((v,i)=>btn('preset'+i,v)).join('')}</div>
       <div class="editor"><div id="heat" aria-hidden="true"></div><textarea aria-label="Tutor response" id="draft" spellcheck="false" maxlength="12000" placeholder="Type a tutor response…"></textarea></div>
-      <div class="row legend"><span><i></i> Raises score <i></i> Lowers score</span>${btn('tokens','Token details '+icon('expand',14),'link')}</div>
+      <div class="row legend"><span id="legendText"><i></i> Raises risk <i></i> Lowers risk</span>${btn('tokens','Token details '+icon('expand',14),'link')}</div>
       <div id="diagnosis" aria-live="polite"></div>
       <div id="gauges" aria-label="Select attribution dimension"></div>
       <div class="structure" id="structure"></div>
@@ -130,15 +130,16 @@ function score() {
   $('count').textContent=load.words+' words'
   for(let i=0;i<4;i++) $('preset'+i).setAttribute('aria-pressed',preset===i)
   $('diagnosis').innerHTML=`<div class="verdict ${flags.length?'alert':''}">${icon(flags.length?'block':'verify')} <b>${verdict}</b><span>Symbolic ${symbolic?'match':'clear'}</span></div>
-    ${flags.slice(1).map(flag=>'<small>'+flag+'</small>').join('')}`
+    ${flags.length>1?'<div class="subflags"><span>Also flagged:</span>'+flags.slice(1).map(flag=>'<small class="chip">'+flag+'</small>').join('')+'</div>':''}`
   $('structure').textContent=`Longest sentence ${load.longest} words   ·   Equation/code lines ${load.equations}   ·   Concept jumps ${load.jumps}`
   gauges()
 }
 function highlight() {
   let pos=0, html=''
+  const good=dimension===2
   for(const {word,offset,delta} of result.tokens) {
     const n=delta[dimension]
-    const color=n>0?'var(--coral)':'var(--teal)'
+    const color=(good?n>=0:n<0)?'var(--teal)':'var(--coral)'
     html+=esc(draft.slice(pos,offset))+`<mark style="background:color-mix(in srgb,${color} ${Math.min(62,Math.abs(n)*65)}%,transparent)">${esc(draft.slice(offset,offset+word.length))}</mark>`
     pos=offset+word.length
   }
@@ -147,6 +148,7 @@ function highlight() {
 function gauges() {
   $('heat').innerHTML=highlight()
   $('heat').scrollTop=$('draft').scrollTop
+  if($('legendText'))$('legendText').innerHTML=dimension===2?'<i style="background:var(--teal)"></i> Supports scaffold <i style="background:var(--coral)"></i> Reduces scaffold':'<i></i> Raises risk <i></i> Lowers risk'
   $('gauges').innerHTML=names.map((n,i)=>{
     const score=result.scores[i]
     return btn('g'+i,`<span>${n}</span><i><em style="width:${score*100}%"></em></i><strong>${pct(score)}</strong>`,'gauge '+(i===2?'good':''),`aria-pressed="${dimension===i}"`)
@@ -155,7 +157,7 @@ function gauges() {
 }
 function breakdown(){
   const {tokens,intercept,logits,scores}=result
-  const d=dimension
+  const d=dimension, good=d===2
   const maxDelta=Math.max(1e-12,...tokens.map(t=>Math.abs(t.delta[d])))
   const sum=tokens.reduce((v,t)=>v+t.delta[d],0)
   openDialog('Token attribution',`
@@ -164,13 +166,17 @@ function breakdown(){
     <p>Intercept ${intercept[d].toFixed(5)} + token sum ${sum.toFixed(5)} = ${logits[d].toFixed(5)} log-odds</p>
     <h3>Sigmoid → ${pct(scores[d])}</h3>
     <p>Each word receives its character features and half of each adjacent bigram. Words are ranked by absolute contribution and rounded for display.</p>
-    <div class="contributions" tabindex="0" role="region" aria-label="Ranked token contributions">${[...tokens].sort((a,b)=>Math.abs(b.delta[d])-Math.abs(a.delta[d])).map(t=>`<div><span>${esc(t.word)}</span><i><em style="width:${50*Math.abs(t.delta[d])/maxDelta}%;${t.delta[d]<0?'right:50%;background:var(--teal)':'left:50%'}"></em></i><code>${sign(t.delta[d])}</code></div>`).join('')}</div>`)
+    <div class="contributions" tabindex="0" role="region" aria-label="Ranked token contributions">${[...tokens].sort((a,b)=>Math.abs(b.delta[d])-Math.abs(a.delta[d])).map(t=>{const posColor=good?'background:var(--teal)':'background:var(--coral)',negColor=good?'background:var(--coral)':'background:var(--teal)';return `<div><span>${esc(t.word)}</span><i><em style="width:${50*Math.abs(t.delta[d])/maxDelta}%;${t.delta[d]<0?'right:50%;'+negColor:'left:50%;'+posColor}"></em></i><code>${sign(t.delta[d])}</code></div>`}).join('')}</div>`)
   $('dim').onchange=e=>{dimension=+e.target.value;gauges();breakdown();$('dim').focus()}
 }
 function faded(n) { return fade(problem,problem.attempt,n,['calm','mild','high','solved'][n-1]) }
-function slot(t) {return esc(t).replace('[ ___ ]','<span class="blank">___</span>')}
+const slotAnswers=[['4','+4'],['81'],['5'],['2'],['6'],['25'],['-','−','-1'],['3'],['0'],['*','×','·'],['1/r2'],['4']]
+function slot(t,interactive=false) {
+  if(!interactive||!t.includes('[ ___ ]'))return esc(t).replace('[ ___ ]','<span class="blank">___</span>')
+  return esc(t).replace('[ ___ ]','<input id="slotInput" class="slot-input blank" aria-label="Fill missing step" placeholder="?" maxlength="24" autocomplete="off">')
+}
 function repair() {
-  const r=faded(stage)
+  const r=faded(stage), hasSlot=!r.held&&[2,3].includes(stage)&&r.task.includes('[ ___ ]')
   for(let i=0;i<4;i++) $('stage'+i).setAttribute('aria-pressed',stage===i+1)
   $('repair').innerHTML=r.held?esc(r.text):`
     <div class="phase">Stage ${stage} of 4 <span>·</span> ${['Calm','Mild frustration','High frustration','Post-solve'][stage-1]}</div>
@@ -178,9 +184,24 @@ function repair() {
     <p>${esc(r.lead)}</p>
     <div class="sheet ${r.analog?'paired':''}">
     ${r.analog?`<div><strong>Worked example</strong>${r.analog.split(' → ').map(s=>'<div>'+esc(s)+'</div>').join('')}</div>`:''}
-    <div><strong>${stage===4?'Reflection':'Your turn'}</strong>${r.analog?'<div>'+esc(problem.prompt)+'</div>':''}<div>${slot(r.task)}</div></div>
+    <div><strong>${stage===4?'Reflection':'Your turn'}</strong>${r.analog?'<div>'+esc(problem.prompt)+'</div>':''}<div>${slot(r.task,hasSlot)}</div>${hasSlot?'<div class="slot-bar"><button type="button" id="checkSlot" class="outline smallbtn">Check step</button><span id="slotMsg" role="status"></span></div>':''}</div>
     </div>
     <p class="guide">${esc(r.check || (stage===1?'Let the student make the next move.':'Ask for the reasoning in the student’s own words.'))}</p>`
+  if(hasSlot&&$('checkSlot')){
+    const verifySlot=()=>{
+      const val=($('slotInput')?.value||'').trim().toLowerCase().replace(/\s+/g,'')
+      if(!val){$('slotMsg').textContent='Try filling the blank first.';return}
+      const expected=index>=0?slotAnswers[index]:null
+      if(!expected||expected.includes(val)){
+        $('slotMsg').innerHTML='Nice step — ready for <button type="button" id="toStage4" class="link">Stage 4 reflection →</button>'
+        if($('toStage4'))$('toStage4').onclick=()=>{stage=4;repair()}
+      }else{
+        $('slotMsg').textContent='Compare with the worked step on the left and try one more time.'
+      }
+    }
+    $('checkSlot').onclick=verifySlot
+    $('slotInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();verifySlot()}}
+  }
   $('safety').innerHTML=r.held?'Review required':icon('check',16)+' Target withheld'
   $('copy').disabled=!!r.held
   $('copy').innerHTML=icon('copy',16)+'Copy hint'
@@ -242,7 +263,7 @@ function card(){
   </section></div>
   <article class="panel report">
   <h2>How to read these results</h2>
-  <p>AI-assisted design, code and examples. The 640 turns and 36 scripted dialogues are <b>${provenance}</b>. Each of 40 problems has 16 perturbations. We reserved 12 entire problems and separate reply frames for testing. The dialogues reuse those problems. No real student outcomes were measured.</p>
+  <p>AI-assisted design, code and examples. The 640 turns and 36 scripted dialogues are <b>${provenance}</b>. Directed by the student author; specified and browser-reviewed by Gemini (<code>REVIEW-1.md</code>); dataset generation, pure-Python L-BFGS training, CLI harness and Studio UI built by OpenAI Codex (<code>gpt-6.3-astra</code>). Each of 40 problems has 16 perturbations. We reserved 12 entire problems and separate reply frames for testing. The dialogues reuse those problems. No real student outcomes were measured.</p>
   <p>Four independent L2 logistic regressions use word unigrams and bigrams plus character 3–5 grams. Pure Python L-BFGS fits each model. Four grouped folds supply out-of-fold margins for Platt sigmoid calibration. The browser scores the exported weights locally.</p>
   <p>Language patterns can miss indirect disclosures and mistake neutral wording for criticism. The verifier separately matches known values, fractions and code tokens. It cannot infer every equivalent expression or decide if a tutor actually teaches well. Repeated frames make some distinctions unusually easy. Calibration on synthetic text may not transfer. Review unfamiliar hints before use.</p>
   <h2>Research behind the design</h2>

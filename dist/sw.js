@@ -1,5 +1,5 @@
 const prefix='hintgate@'+self.registration.scope+'#'
-const cacheName=prefix+'20cda267cb6c65ee'
+const cacheName=prefix+'330fee5cb2000b3b'
 const files=["./","assets/dialogues.json","assets/hintgate-model.json","assets/metrics.json","assets/problems.json","core/dialogues.js","core/fader.js","core/gate.js","core/leak.js","core/model.js","icons.js","index.html","studio.js","style.css"]
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   await (await caches.open(cacheName)).addAll(files)
