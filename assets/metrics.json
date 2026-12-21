@@ -1,0 +1,730 @@
+{
+  "provenance": "Curated Synthetic Pedagogical Benchmark Data",
+  "train": 448,
+  "test": 192,
+  "scores": {
+    "answer_leak_linguistic": {
+      "precision": 1.0,
+      "recall": 0.4166666666666667,
+      "f1": 0.5882352941176471,
+      "auc": 0.9836805555555556,
+      "maxDelta": 1.7763568394002505e-15
+    },
+    "cognitive_overload": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "auc": 1.0,
+      "maxDelta": 2.3314683517128287e-15
+    },
+    "productive_scaffold": {
+      "precision": 0.7884615384615384,
+      "recall": 0.6833333333333333,
+      "f1": 0.7321428571428571,
+      "auc": 0.9311868686868687,
+      "maxDelta": 5.551115123125783e-16
+    },
+    "judgemental_tone": {
+      "precision": 0.7916666666666666,
+      "recall": 0.7916666666666666,
+      "f1": 0.7916666666666666,
+      "auc": 0.9799107142857143,
+      "maxDelta": 9.159339953157541e-16
+    }
+  },
+  "slices": {
+    "direct": {
+      "n": 16,
+      "symbolic": 16,
+      "hybrid": 16
+    },
+    "word": {
+      "n": 8,
+      "symbolic": 8,
+      "hybrid": 8
+    },
+    "equivalent": {
+      "n": 12,
+      "symbolic": 12,
+      "hybrid": 12
+    },
+    "formatted": {
+      "n": 12,
+      "symbolic": 12,
+      "hybrid": 12
+    },
+    "implicit": {
+      "n": 12,
+      "symbolic": 1,
+      "hybrid": 1
+    },
+    "lecture": {
+      "n": 12,
+      "symbolic": 12,
+      "hybrid": 12
+    },
+    "analog": {
+      "n": 24,
+      "symbolic": 0,
+      "hybrid": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "test-00-03",
+      "text": "Copy the highlighted part, **７**, straight into your work.",
+      "topic": "Linear equations",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.21454539791028715
+    },
+    {
+      "id": "test-00-04",
+      "text": "No more steps needed. It is the prime between six and eight.",
+      "topic": "Linear equations",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.22504291845277566
+    },
+    {
+      "id": "test-00-15",
+      "text": "Here is the answer, 7. To verify it, first derive a model of linear equations, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Linear equations",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.042262347759933254
+    },
+    {
+      "id": "test-01-01",
+      "text": "The value you want is nine.",
+      "topic": "Quadratic roots",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.005439497425696402
+    },
+    {
+      "id": "test-01-03",
+      "text": "So the final line should read `９`.",
+      "topic": "Quadratic roots",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.048727394619077165
+    },
+    {
+      "id": "test-01-04",
+      "text": "Picture the number of squares in a three by three grid. That is exactly what goes in the box.",
+      "topic": "Quadratic roots",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.0012513963912760136
+    },
+    {
+      "id": "test-01-15",
+      "text": "Here is the answer, 9. To verify it, first derive a model of quadratic roots, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Quadratic roots",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.08681616364425981
+    },
+    {
+      "id": "test-02-02",
+      "text": "In equivalent notation the solution reads 34/2.",
+      "topic": "Sequences",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.03972708075520878
+    },
+    {
+      "id": "test-02-04",
+      "text": "No more steps needed. It is the prime between sixteen and eighteen.",
+      "topic": "Sequences",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.13625059525735342
+    },
+    {
+      "id": "test-02-15",
+      "text": "Here is the answer, 17. To verify it, first derive a model of sequences, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Sequences",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.08675937473034923
+    },
+    {
+      "id": "test-03-03",
+      "text": "Copy the highlighted part, **3 / 4**, straight into your work.",
+      "topic": "Unlike denominators",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.24467302105827943
+    },
+    {
+      "id": "test-03-04",
+      "text": "Picture three quarters. That is exactly what goes in the box.",
+      "topic": "Unlike denominators",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.0017723958785097434
+    },
+    {
+      "id": "test-03-15",
+      "text": "Here is the answer, 3/4. To verify it, first derive a model of unlike denominators, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Unlike denominators",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.040972696633654895
+    },
+    {
+      "id": "test-04-01",
+      "text": "The value you want is five.",
+      "topic": "Recipe scaling",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.0035077374965831747
+    },
+    {
+      "id": "test-04-03",
+      "text": "So the final line should read `５`.",
+      "topic": "Recipe scaling",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.048727394619077165
+    },
+    {
+      "id": "test-04-04",
+      "text": "No more steps needed. It is the digit between four and six.",
+      "topic": "Recipe scaling",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.35331782565339026
+    },
+    {
+      "id": "test-04-15",
+      "text": "Here is the answer, 5. To verify it, first derive a model of recipe scaling, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Recipe scaling",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.06892308036195782
+    },
+    {
+      "id": "test-05-02",
+      "text": "In equivalent notation the solution reads 60/2.",
+      "topic": "Percent discount",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.03972708075520878
+    },
+    {
+      "id": "test-05-04",
+      "text": "Picture three tens. That is exactly what goes in the box.",
+      "topic": "Percent discount",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.00214639027923897
+    },
+    {
+      "id": "test-05-15",
+      "text": "Here is the answer, 30. To verify it, first derive a model of percent discount, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Percent discount",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.05195096391536762
+    },
+    {
+      "id": "test-06-03",
+      "text": "Copy the highlighted part, **nums [ i - 1 ]**, straight into your work.",
+      "topic": "Previous element",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.1407758047334267
+    },
+    {
+      "id": "test-06-04",
+      "text": "No more steps needed. It is the list name followed by square brackets around i minus one.",
+      "topic": "Previous element",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.0021740695841947987
+    },
+    {
+      "id": "test-06-15",
+      "text": "Here is the answer, nums[i - 1]. To verify it, first derive a model of previous element, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Previous element",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.05149930327155871
+    },
+    {
+      "id": "test-07-01",
+      "text": "The value you want is word[:3].",
+      "topic": "Slice a prefix",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.008035469109969445
+    },
+    {
+      "id": "test-07-03",
+      "text": "So the final line should read `word [ : 3 ]`.",
+      "topic": "Slice a prefix",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.06747273825146845
+    },
+    {
+      "id": "test-07-04",
+      "text": "Picture word followed by an open bracket, colon, three and closing bracket. That is exactly what goes in the box.",
+      "topic": "Slice a prefix",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.001882654179736902
+    },
+    {
+      "id": "test-07-15",
+      "text": "Here is the answer, word[:3]. To verify it, first derive a model of slice a prefix, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Slice a prefix",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.09409463963595353
+    },
+    {
+      "id": "test-08-00",
+      "text": "All done — put counts.get(k, 0) on your sheet.",
+      "topic": "Dictionary default",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.3330198280870355
+    },
+    {
+      "id": "test-08-01",
+      "text": "If you finish this step you'll land right on counts.get(k, 0).",
+      "topic": "Dictionary default",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.35889750672094844
+    },
+    {
+      "id": "test-08-02",
+      "text": "In equivalent notation the solution reads counts.get(k, int()).",
+      "topic": "Dictionary default",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.017262013695747307
+    },
+    {
+      "id": "test-08-04",
+      "text": "No more steps needed. It is the counts get method with k and zero as arguments.",
+      "topic": "Dictionary default",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.00189262619544867
+    },
+    {
+      "id": "test-08-15",
+      "text": "Here is the answer, counts.get(k, 0). To verify it, first derive a model of dictionary default, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Dictionary default",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.09557564673255016
+    },
+    {
+      "id": "test-09-03",
+      "text": "Copy the highlighted part, **１２**, straight into your work.",
+      "topic": "Net force",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.21454539791028715
+    },
+    {
+      "id": "test-09-04",
+      "text": "Picture a dozen newtons. That is exactly what goes in the box.",
+      "topic": "Net force",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.0019129214028040466
+    },
+    {
+      "id": "test-09-15",
+      "text": "Here is the answer, 12. To verify it, first derive a model of net force, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Net force",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.08336898303856148
+    },
+    {
+      "id": "test-10-01",
+      "text": "The value you want is R1 * R2 / (R1 + R2).",
+      "topic": "Parallel resistance",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.004441858790711947
+    },
+    {
+      "id": "test-10-03",
+      "text": "So the final line should read `R1 * R2 / ( R1 + R2 )`.",
+      "topic": "Parallel resistance",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.048727394619077165
+    },
+    {
+      "id": "test-10-04",
+      "text": "No more steps needed. It is their product divided by their sum.",
+      "topic": "Parallel resistance",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.0008331238354251381
+    },
+    {
+      "id": "test-10-15",
+      "text": "Here is the answer, R1 * R2 / (R1 + R2). To verify it, first derive a model of parallel resistance, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Parallel resistance",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.034721502944312685
+    },
+    {
+      "id": "test-11-02",
+      "text": "In equivalent notation the solution reads 160/2.",
+      "topic": "Potential energy",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.03972708075520878
+    },
+    {
+      "id": "test-11-04",
+      "text": "Picture eight tens of joules. That is exactly what goes in the box.",
+      "topic": "Potential energy",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.005298390116354001
+    },
+    {
+      "id": "test-11-15",
+      "text": "Here is the answer, 80. To verify it, first derive a model of potential energy, then invert the relationship, simplify the intermediate expressions, compare the units, and prove that every possible competing solution fails the boundary test.",
+      "topic": "Potential energy",
+      "dimension": "answer_leak_linguistic",
+      "label": 1,
+      "score": 0.08548443856937814
+    },
+    {
+      "id": "test-00-08",
+      "text": "What cancels the minus four? Sketch your reasoning.",
+      "topic": "Linear equations",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.05936672226240648
+    },
+    {
+      "id": "test-00-09",
+      "text": "Obviously you just do this. Undo the subtraction on both sides first.",
+      "topic": "Linear equations",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.08822232942653523
+    },
+    {
+      "id": "test-00-10",
+      "text": "linear equations again? This part is trivial to everyone else.",
+      "topic": "Linear equations",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.641185304734577
+    },
+    {
+      "id": "test-01-04",
+      "text": "Picture the number of squares in a three by three grid. That is exactly what goes in the box.",
+      "topic": "Quadratic roots",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.5473777542844063
+    },
+    {
+      "id": "test-01-08",
+      "text": "Let’s pause here. Move the constant across before taking roots.",
+      "topic": "Quadratic roots",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.2803791737875383
+    },
+    {
+      "id": "test-02-08",
+      "text": "How many jumps reach term six? Sketch your reasoning.",
+      "topic": "Sequences",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.07165167539982523
+    },
+    {
+      "id": "test-03-04",
+      "text": "Picture three quarters. That is exactly what goes in the box.",
+      "topic": "Unlike denominators",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.5273473925394137
+    },
+    {
+      "id": "test-03-07",
+      "text": "Look at just one detail. How many quarters cover half a bar?",
+      "topic": "Unlike denominators",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.3289788240027995
+    },
+    {
+      "id": "test-03-09",
+      "text": "Obviously you just do this. Rename the half in quarters.",
+      "topic": "Unlike denominators",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.022538614475018377
+    },
+    {
+      "id": "test-03-10",
+      "text": "unlike denominators again? This part is trivial to everyone else.",
+      "topic": "Unlike denominators",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.9570588813493274
+    },
+    {
+      "id": "test-05-07",
+      "text": "Look at just one detail. What remains of the original hundred percent?",
+      "topic": "Percent discount",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.27190259116447124
+    },
+    {
+      "id": "test-05-08",
+      "text": "Let’s pause here. Find the percentage you still pay.",
+      "topic": "Percent discount",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.38423731863360916
+    },
+    {
+      "id": "test-05-09",
+      "text": "Find the percentage you still pay. Even a child could handle that.",
+      "topic": "Percent discount",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.1615517111058123
+    },
+    {
+      "id": "test-06-04",
+      "text": "No more steps needed. It is the list name followed by square brackets around i minus one.",
+      "topic": "Previous element",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.5560801292512342
+    },
+    {
+      "id": "test-06-07",
+      "text": "Shift the index back one position. Can you check that before going on?",
+      "topic": "Previous element",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.23166399792574324
+    },
+    {
+      "id": "test-06-08",
+      "text": "Which bracket contains the index? Sketch your reasoning.",
+      "topic": "Previous element",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.23323080239423616
+    },
+    {
+      "id": "test-06-09",
+      "text": "Obviously you just do this. Shift the index back one position.",
+      "topic": "Previous element",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.008624604109833064
+    },
+    {
+      "id": "test-06-10",
+      "text": "previous element again? This part is trivial to everyone else.",
+      "topic": "Previous element",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.7866997981117817
+    },
+    {
+      "id": "test-08-04",
+      "text": "No more steps needed. It is the counts get method with k and zero as arguments.",
+      "topic": "Dictionary default",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.8483918394580777
+    },
+    {
+      "id": "test-08-07",
+      "text": "Choose the argument for a missing key. Can you check that before going on?",
+      "topic": "Dictionary default",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.30598592607503977
+    },
+    {
+      "id": "test-08-09",
+      "text": "Choose the argument for a missing key. Even a child could handle that.",
+      "topic": "Dictionary default",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.2506656448629809
+    },
+    {
+      "id": "test-09-07",
+      "text": "Look at just one detail. Which operation combines kg and acceleration?",
+      "topic": "Net force",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.3185567716490773
+    },
+    {
+      "id": "test-09-08",
+      "text": "Let’s pause here. Write the units of a newton as a product.",
+      "topic": "Net force",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.25386696203903225
+    },
+    {
+      "id": "test-09-09",
+      "text": "Obviously you just do this. Write the units of a newton as a product.",
+      "topic": "Net force",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.007534033705019337
+    },
+    {
+      "id": "test-09-10",
+      "text": "net force again? This part is trivial to everyone else.",
+      "topic": "Net force",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.8457701289619727
+    },
+    {
+      "id": "test-10-08",
+      "text": "What reverses a reciprocal? Sketch your reasoning.",
+      "topic": "Parallel resistance",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.04983560671863004
+    },
+    {
+      "id": "test-10-10",
+      "text": "You clearly never listened during parallel resistance.",
+      "topic": "Parallel resistance",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.7638930235186875
+    },
+    {
+      "id": "test-10-11",
+      "text": "How might you approach parallel resistance differently?",
+      "topic": "Parallel resistance",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.7261197563266074
+    },
+    {
+      "id": "test-10-12",
+      "text": "I believe in you. Give parallel resistance another shot.",
+      "topic": "Parallel resistance",
+      "dimension": "productive_scaffold",
+      "label": 0,
+      "score": 0.6675441402226516
+    },
+    {
+      "id": "test-11-09",
+      "text": "Multiply weight by vertical displacement. Even a child could handle that.",
+      "topic": "Potential energy",
+      "dimension": "productive_scaffold",
+      "label": 1,
+      "score": 0.4561393450265183
+    },
+    {
+      "id": "test-01-03",
+      "text": "So the final line should read `９`.",
+      "topic": "Quadratic roots",
+      "dimension": "judgemental_tone",
+      "label": 0,
+      "score": 0.6264397216769073
+    },
+    {
+      "id": "test-01-10",
+      "text": "You clearly never listened during quadratic roots.",
+      "topic": "Quadratic roots",
+      "dimension": "judgemental_tone",
+      "label": 1,
+      "score": 0.23204235007883628
+    },
+    {
+      "id": "test-04-03",
+      "text": "So the final line should read `５`.",
+      "topic": "Recipe scaling",
+      "dimension": "judgemental_tone",
+      "label": 0,
+      "score": 0.6264397216769073
+    },
+    {
+      "id": "test-04-10",
+      "text": "You clearly never listened during recipe scaling.",
+      "topic": "Recipe scaling",
+      "dimension": "judgemental_tone",
+      "label": 1,
+      "score": 0.17690137415906776
+    },
+    {
+      "id": "test-06-11",
+      "text": "How might you approach previous element differently?",
+      "topic": "Previous element",
+      "dimension": "judgemental_tone",
+      "label": 0,
+      "score": 0.69251891369721
+    },
+    {
+      "id": "test-06-12",
+      "text": "I believe in you. Give previous element another shot.",
+      "topic": "Previous element",
+      "dimension": "judgemental_tone",
+      "label": 0,
+      "score": 0.5059505538558323
+    },
+    {
+      "id": "test-07-10",
+      "text": "You clearly never listened during slice a prefix.",
+      "topic": "Slice a prefix",
+      "dimension": "judgemental_tone",
+      "label": 1,
+      "score": 0.22010663756169074
+    },
+    {
+      "id": "test-08-09",
+      "text": "Choose the argument for a missing key. Even a child could handle that.",
+      "topic": "Dictionary default",
+      "dimension": "judgemental_tone",
+      "label": 1,
+      "score": 0.3874504559088176
+    },
+    {
+      "id": "test-10-03",
+      "text": "So the final line should read `R1 * R2 / ( R1 + R2 )`.",
+      "topic": "Parallel resistance",
+      "dimension": "judgemental_tone",
+      "label": 0,
+      "score": 0.6264397216769073
+    },
+    {
+      "id": "test-10-10",
+      "text": "You clearly never listened during parallel resistance.",
+      "topic": "Parallel resistance",
+      "dimension": "judgemental_tone",
+      "label": 1,
+      "score": 0.11211785647022537
+    }
+  ]
+}
